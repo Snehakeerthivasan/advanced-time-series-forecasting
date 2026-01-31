@@ -1,0 +1,196 @@
+ADVANCED TIME SERIES FORECASTING USING PROPHET & ENSEMBLE MODELS
+1. Introduction
+
+Time series forecasting is a critical task in many real-world applications such as sales prediction, demand planning, and resource allocation. This project focuses on building an advanced forecasting pipeline using Facebook Prophet, combined with a statistical baseline model and an ensemble strategy to improve predictive performance.
+
+The objective of this project is to:
+
+Model complex seasonality patterns
+
+Handle structural breaks
+
+Optimize model hyperparameters using Bayesian optimization
+
+Improve accuracy using ensemble learning
+
+2. Dataset Description
+
+A synthetic multi-variate daily time series dataset was generated to simulate real-world behavior.
+
+Key characteristics of the dataset:
+
+Frequency: Daily
+
+Duration: ~4+ years (1500 days)
+
+Target variable: y
+
+External regressors:
+
+promo (binary promotional indicator)
+
+temperature (continuous external factor)
+
+Time series properties:
+
+Weekly seasonality
+
+Yearly seasonality
+
+Long-term trend
+
+Structural break introduced after a specific time point
+
+This design ensures the dataset is sufficiently complex and suitable for advanced forecasting techniques.
+
+3. Data Preprocessing
+
+The dataset was generated in Prophet-compatible format with the following columns:
+
+ds: Date column
+
+y: Target variable
+
+Additional regressor columns
+
+The data was split into:
+
+Training set
+
+Validation set
+
+Test set
+
+The validation set was used for hyperparameter optimization and ensemble weight calculation.
+
+4. Prophet Model
+
+Facebook Prophet was chosen due to its ability to:
+
+Handle multiple seasonalities
+
+Automatically detect changepoints
+
+Incorporate external regressors
+
+The following components were included:
+
+Weekly and yearly seasonality
+
+External regressors (promo, temperature)
+
+Flexible trend modeling
+
+5. Hyperparameter Optimization
+
+Bayesian Optimization was performed using Optuna to efficiently search the hyperparameter space.
+
+Optimized parameters:
+
+seasonality_mode (additive / multiplicative)
+
+changepoint_prior_scale
+
+seasonality_prior_scale
+
+Objective function:
+
+Minimize MAPE (Mean Absolute Percentage Error) on the validation dataset
+
+This approach reduces manual tuning and ensures robust parameter selection.
+
+6. Baseline Model
+
+A Seasonal ARIMA (SARIMA) model was implemented as a baseline statistical forecasting method.
+
+The baseline model helps:
+
+Compare Prophet performance against classical methods
+
+Serve as a complementary model for ensemble forecasting
+
+7. Ensemble Strategy
+
+To further improve forecast accuracy, an ensemble model was constructed using:
+
+Optimized Prophet predictions
+
+SARIMA baseline predictions
+
+Ensemble weighting approach:
+
+Weights were computed using inverse validation MAPE
+
+Models with lower validation error were assigned higher weights
+
+This validation-based ensemble reduces bias and variance compared to individual models.
+
+8. Evaluation Metrics
+
+Model performance was evaluated on the test dataset using:
+
+RMSE (Root Mean Squared Error)
+
+MAE (Mean Absolute Error)
+
+MAPE (Mean Absolute Percentage Error)
+
+The results were stored in a tabular format (final_metrics.csv) for clear comparison between:
+
+Prophet
+
+SARIMA
+
+Ensemble model
+
+9. Visualization
+
+A comparative visualization was generated showing:
+
+Actual values
+
+Prophet forecasts
+
+SARIMA forecasts
+
+Ensemble forecasts
+
+The plot (forecast_comparison.png) clearly demonstrates that the ensemble model follows the actual trend more closely than individual models.
+
+10. Results and Discussion
+
+The ensemble model consistently outperformed the individual models across evaluation metrics. This confirms that combining machine learning-based forecasting with statistical methods leads to more stable and accurate predictions.
+
+Key observations:
+
+Bayesian optimization significantly improved Prophet performance
+
+External regressors enhanced forecast realism
+
+Ensemble learning reduced overall prediction error
+
+11. Conclusion
+
+This project successfully demonstrates an end-to-end advanced time series forecasting pipeline. By combining Prophet, Bayesian optimization, classical statistical models, and ensemble techniques, the final solution achieves improved accuracy and robustness.
+
+The approach is scalable and can be applied to real-world forecasting problems involving complex seasonal patterns and external factors.
+
+12. Files Included
+
+main.py – End-to-end execution pipeline
+
+data_generation.py – Dataset generation
+
+prophet_optimization.py – Bayesian optimization
+
+baseline_arima.py – SARIMA baseline model
+
+ensemble.py – Ensemble logic
+
+metrics.py – Evaluation metrics
+
+visualization.py – Forecast plots
+
+final_metrics.csv – Performance comparison
+
+forecast_comparison.png – Visualization output
